@@ -1,8 +1,8 @@
 # Surfboard Personal Rules
 
-面向 **Surfboard for Android** 的个人规则配置仓库。配置按 Surfboard Profile 语法组织，提供机场节点入口、自动测速策略、国内直连、常用国际服务代理和广告拦截。
+面向 **Surfboard for Android** 的个人规则配置仓库。按 Surfboard Profile 语法组织，包含机场节点入口、自动测速、国内直连、常用国际服务代理和广告拦截。
 
-> 当前仓库是公开模板。**不要把机场订阅 URL、节点凭据、UUID、密码或私钥提交到这里。**
+> 本仓库是公开模板。**不要把机场订阅 URL、节点凭据、UUID、密码或私钥提交到这里。**
 
 ## 文件结构
 
@@ -17,19 +17,37 @@ Surfboard-Personal-Rules/
     └── proxy.list
 ```
 
+## 机场订阅接入
+
+你的机场同时提供 Surfboard/Surge、Clash/Mihomo YAML、Base64 三种格式。推荐优先使用 **Surfboard/Surge 订阅**：
+
+- Surfboard/Surge：可作为本配置的首选节点来源，填入 `Surfboard.conf` 的 `policy-path=`。
+- Clash/Mihomo YAML：不是 Surfboard `policy-path` 可直接保证解析的格式；不要直接粘贴进去。需要先转换成 Surfboard/Surge 可解析的配置。
+- Base64：通常是节点分享 URI 的编码文本，也不能直接作为 `policy-path` 使用；需要解码并转换为 Surfboard/Surge 配置。
+
+同一家机场的三种链接是同一份节点服务的不同输出格式，不需要同时导入三遍。主配置先使用 Surfboard/Surge 链接；若该链接不可用，再在**本地私有副本**中换成机场提供的其他可转换格式。
+
+## 自动更新
+
+主配置的机场节点组设置了：
+
+```ini
+update-interval=86400
+```
+
+即远程代理列表按 24 小时更新间隔刷新。自动测速组的 `interval=600` 是每 10 分钟进行节点延迟测试，**不是订阅更新周期**。
+
+规则集通过 GitHub Raw 地址加载。规则文件更新后，客户端按其规则集更新机制获取新内容。具体刷新时机以当前 Surfboard 版本的实现为准。
+
 ## 首次使用
 
-1. 打开 `Surfboard.conf`，复制一份到自己的设备或私有配置存储位置。
-2. 在副本中找到 `policy-path=`，将示例地址替换为你自己的订阅地址。
-3. 保存后，在 Surfboard 中通过本地文件或私有 URL 导入副本。
-4. 启动 VPN，在策略组中选择“自动选择”或“手动选择”。
-5. 分别测试国内网站、国际网站和常用 App；如有误判，再调整规则。
+1. 下载 `Surfboard.conf`，复制一份到手机本地。
+2. 只在本地副本中，将 `policy-path=` 后面的示例 URL 替换为机场的 Surfboard/Surge 订阅 URL。
+3. 将本地副本导入 Surfboard。
+4. 启动 VPN，在策略组中选择“自动选择”或“机场节点”。
+5. 测试国内网站、国际网站和常用 App；发现误判时再调整规则。
 
-### 重要：订阅格式
-
-Surfboard 的 `policy-path` 需要能解析为 Surfboard/Surge `[Proxy]` 配置行的内容，或者完整的 Surfboard/Surge 配置文件（Surfboard 会从中读取 `[Proxy]` 部分）。
-
-它**不保证**能直接读取 Clash YAML、Base64 订阅或原始 `ss://`、`vmess://` 分享链接。若机场提供多种订阅格式，请选择 Surfboard/Surge 格式；若没有，需要先用可信的订阅转换服务转换。不要把私密订阅交给不可信的在线转换站。
+**不要把替换了真实订阅 URL 的配置上传回这个公开仓库。** 如果你希望跨设备同步含订阅地址的配置，应使用私有仓库或私有配置托管，不要使用公开 Raw 链接。
 
 ## 分流逻辑
 
@@ -41,7 +59,7 @@ Surfboard 的 `policy-path` 需要能解析为 Surfboard/Surge `[Proxy]` 配置�
 4. 中国大陆 IP：`DIRECT`
 5. 其他流量：`最终代理`
 
-规则集通过本仓库的 GitHub Raw 地址加载。规则列表采用 Surfboard `RULE-SET` 支持的省略策略字段格式。
+规则集采用 Surfboard `RULE-SET` 支持的省略策略字段格式。
 
 ## 安全与隐私
 
