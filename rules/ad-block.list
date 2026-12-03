@@ -1,0 +1,27 @@
+# Surfboard RULE-SET entries; policy is inherited from the RULE-SET line.
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,googlesyndication.com
+DOMAIN-SUFFIX,googleadservices.com
+DOMAIN-SUFFIX,appsflyer.com
+DOMAIN-SUFFIX,adjust.com
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,unityads.unity3d.com
+DOMAIN-SUFFIX,inmobi.com
+DOMAIN-SUFFIX,adcolony.com
+DOMAIN-SUFFIX,applovin.com
+DOMAIN-SUFFIX,branch.io
+DOMAIN-SUFFIX,criteo.com
+DOMAIN-SUFFIX,taboola.com
+DOMAIN-SUFFIX,outbrain.com
+DOMAIN-SUFFIX,scorecardresearch.com
+DOMAIN-SUFFIX,umeng.com
+DOMAIN-SUFFIX,友盟.com
+DOMAIN-SUFFIX,cnzz.com
+DOMAIN-SUFFIX,tanx.com
+DOMAIN-SUFFIX,mmstat.com
+DOMAIN-SUFFIX,ads-twitter.com
+DOMAIN-SUFFIX,adsystem.com
+DOMAIN-KEYWORD,adservice
+DOMAIN-KEYWORD,adserver
+DOMAIN-KEYWORD,analytics
+DOMAIN-KEYWORD,tracking
