@@ -1,0 +1,9 @@
+# Private/local Surfboard profiles
+Surfboard.private.conf
+*.private.conf
+private/
+secrets/
+.env
+.env.*
+*.subscription
+*.token
